@@ -1,12 +1,5 @@
-node_modules/
+﻿node_modules/
 .env
-.env.*.local
-frontend/dist/
-backend/coverage/
+dist/
+build/
 .DS_Store
-*.log
-
-backend/uploads/*
-backend/private-uploads/*
-!backend/uploads/.gitkeep
-!backend/private-uploads/.gitkeep
