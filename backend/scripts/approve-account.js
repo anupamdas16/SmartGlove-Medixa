@@ -1,0 +1,3 @@
+import 'dotenv/config';import mongoose from 'mongoose';import {User,Hospital} from '../models/index.js';
+const email=String(process.argv[2]||'').toLowerCase();if(!email){console.error('Usage: npm run approve:account -- admin@example.com');process.exit(1)}
+await mongoose.connect(process.env.MONGODB_URI);const u=await User.findOneAndUpdate({email},{status:'active'},{new:true});if(!u){console.error('Account not found');process.exitCode=1}else{if(u.role==='hospitalAdmin')await Hospital.updateOne({admin:u._id},{status:'active'});console.log(`Approved ${u.email} (${u.role})`)}await mongoose.disconnect();
